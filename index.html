@@ -29,6 +29,8 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 .trip{position:relative;height:420vh;background:var(--night)}
 .stick{position:sticky;top:0;height:100vh;overflow:hidden}
 #gl{position:absolute;inset:0;width:100%;height:100%}
+.stick::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(15,25,34,.62) 0%,rgba(15,25,34,.3) 36%,transparent 60%)}
+.chap,.hud,.hint{z-index:2}
 .hud{position:absolute;right:clamp(16px,4vw,44px);top:110px;color:#fff;text-align:right}
 .hud b{font-family:"Young Serif";font-size:clamp(40px,4.6vw,70px);line-height:1;display:block;font-variant-numeric:tabular-nums}
 .hud span{font-size:13px;color:#c6ced6}
@@ -180,7 +182,7 @@ const col=new THREE.Color();for(let i=0;i<NT;i++){const z=-Math.random()*L,side=
 // Turin skyline at the end: alps + Mole Antonelliana silhouette
 const end=-L+10;const silM=new THREE.MeshBasicMaterial({color:0x2a2630,fog:false});
 const alps=new THREE.Shape();alps.moveTo(-260,0);[[-200,70],[-150,40],[-90,95],[-30,55],[30,110],[80,60],[140,90],[200,50],[260,70],[260,0]].forEach(([x,y])=>alps.lineTo(x,y));
-const alpM=new THREE.Mesh(new THREE.ShapeGeometry(alps),new THREE.MeshBasicMaterial({color:0x8e8aa0,transparent:true,opacity:.75}));alpM.position.set(0,0,end-260);scene.add(alpM);
+const alpM=new THREE.Mesh(new THREE.ShapeGeometry(alps),new THREE.MeshBasicMaterial({color:0x6f6a80,transparent:true,opacity:.55,fog:false}));alpM.position.set(0,0,end-260);scene.add(alpM);
 const city=new THREE.Group();for(let i=0;i<70;i++){const w=3+Math.random()*7,h=3+Math.random()*12;const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,4),silM);b.position.set(-90+i*2.7+Math.random()*2,h/2,end-60-Math.random()*20);city.add(b);}
 const mole=new THREE.Group();const base=new THREE.Mesh(new THREE.BoxGeometry(10,12,10),silM);base.position.y=6;mole.add(base);
 const dome=new THREE.Mesh(new THREE.ConeGeometry(7.5,22,4),silM);dome.position.y=23;dome.rotation.y=Math.PI/4;mole.add(dome);
@@ -201,7 +203,7 @@ let sm=0;const clock=new THREE.Clock();const fogA=new THREE.Color(0xf2c99f),fogB
 function frame(){const t=clock.getElapsedTime();sm+=(window.__p-sm)*(reduce?1:.06);
  const z=-sm*(L-120)-6;const sway=reduce?0:Math.sin(t*9)*.015;
  cam.position.set(-.35+mx*.6+sway,2.1+my*-.3+Math.abs(Math.sin(t*4.5))*.02,z);cam.lookAt(.2+mx*1.5,1.6,z-30);
- skyU.uP.value=sm;gU.uP.value=sm;scene.fog.color.copy(fogA).lerp(fogB,sm);scene.fog.far=260+sm*200;lmat.opacity=Math.max(0,(sm-.6)*2.4);
+ sky.position.copy(cam.position);skyU.uP.value=sm;gU.uP.value=sm;scene.fog.color.copy(fogA).lerp(fogB,sm);scene.fog.far=260+sm*200;lmat.opacity=Math.max(0,(sm-.6)*2.4);
  r.render(scene,cam);requestAnimationFrame(frame);}
 frame();
 }
