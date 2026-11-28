@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Gruppo Di Viesto · Torino (demo)</title>
+<meta name="description" content="Demo di restyling non ufficiale per il Gruppo Di Viesto, realizzata da CarlHost.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--dawn:#F3E3CF;--night:#16222E;--night2:#0F1922;--rail:#6E7781;--rust:#A4502D;--rust2:#8a4125;--paper:#F4F1EC;--ink:#151A20;--muted:#5B6168;--line:rgba(21,26,32,.13)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Figtree,system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.58;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--rust);outline-offset:3px;border-radius:4px}
+.y{font-family:"Young Serif",Georgia,serif;font-weight:400;letter-spacing:-.01em;line-height:1.03}
+.demo{background:var(--night2);color:#b9c3cc;font-size:12.5px;text-align:center;padding:7px 14px;position:relative;z-index:60}.demo b{color:#fff}.demo a{color:#e7a17f}
+.top{position:fixed;top:31px;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:14px clamp(16px,4vw,44px);pointer-events:none}
+.top>*{pointer-events:auto;background:rgba(22,34,46,.74);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.08);border-radius:14px;color:#fff}
+.logo{padding:10px 16px;text-decoration:none;font-family:"Young Serif";font-size:19px}
+.nav{display:flex;gap:2px;padding:5px}
+.nav a{text-decoration:none;font-size:14px;padding:9px 12px;border-radius:10px}
+.nav a:hover{background:rgba(255,255,255,.08)}
+.nav .wa{background:var(--rust);font-weight:700}
+@media(max-width:860px){.nav a:not(.wa){display:none}}
+
+.trip{position:relative;height:420vh;background:var(--night)}
+.stick{position:sticky;top:0;height:100vh;overflow:hidden}
+#gl{position:absolute;inset:0;width:100%;height:100%}
+.hud{position:absolute;right:clamp(16px,4vw,44px);top:110px;color:#fff;text-align:right}
+.hud b{font-family:"Young Serif";font-size:clamp(40px,4.6vw,70px);line-height:1;display:block;font-variant-numeric:tabular-nums}
+.hud span{font-size:13px;color:#c6ced6}
+.chap{position:absolute;left:clamp(16px,4vw,44px);bottom:clamp(30px,8vh,80px);max-width:640px;color:#fff;opacity:0;transform:translateY(20px);transition:opacity .7s,transform .8s cubic-bezier(.16,1,.3,1);pointer-events:none}
+.chap.on{opacity:1;transform:none;pointer-events:auto}
+.chap .yr{font-size:14px;color:#f1c3a8;font-weight:700;margin-bottom:10px}
+.chap h1,.chap h2{font-size:clamp(40px,5.4vw,86px);text-shadow:0 4px 30px rgba(0,0,0,.35)}
+.chap p{margin-top:16px;font-size:clamp(16px,1.3vw,19px);color:#e8e2da;max-width:520px;text-shadow:0 2px 14px rgba(0,0,0,.45)}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:14px 21px;border-radius:12px;text-decoration:none;font-weight:700;font-size:15px;border:1.5px solid transparent}
+.btn.r{background:var(--rust);color:#fff}.btn.r:hover{background:var(--rust2)}
+.btn.w{border-color:rgba(255,255,255,.5);color:#fff}.btn.w:hover{border-color:#fff}
+.btn.k{background:var(--ink);color:#fff}
+.btn svg{width:18px;height:18px}
+.hint{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);color:#c6ced6;font-size:12.5px}
+
+.sec{max-width:1300px;margin:0 auto;padding:clamp(80px,10vw,140px) clamp(16px,4vw,44px)}
+.sec h2{font-size:clamp(38px,5vw,76px);max-width:900px}
+.sub{margin-top:16px;max-width:620px;font-size:clamp(16px,1.3vw,18.5px);color:#41474d}
+.sedi{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;margin-top:44px}
+.sd{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:6px}
+.sd h3{font-family:"Young Serif";font-weight:400;font-size:24px;line-height:1.1}
+.sd .ad{font-size:14px;color:var(--muted)}
+.sd .tags{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}
+.sd .tags i{font-style:normal;font-size:12.5px;font-weight:600;padding:3px 9px;border-radius:999px;background:#EFE7DD}
+.sd .row{display:flex;gap:8px;margin-top:auto;padding-top:8px;flex-wrap:wrap}
+.sd .row a{text-decoration:none;font-weight:700;font-size:14px;padding:8px 12px;border-radius:10px;border:1px solid var(--line)}
+.sd .row a.w{background:#1f8a5b;color:#fff;border-color:#1f8a5b}
+.marchi{display:flex;flex-wrap:wrap;gap:8px;margin-top:36px}
+.marchi span{font-family:"Young Serif";font-size:clamp(22px,2.4vw,34px);padding:6px 18px;border:1.5px solid var(--ink);border-radius:999px}
+.ext{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:44px}
+.ex{background:var(--night);color:#fff;border-radius:16px;padding:24px;min-height:180px;display:flex;flex-direction:column;justify-content:space-between}
+.ex h3{font-family:"Young Serif";font-weight:400;font-size:24px}
+.ex p{color:#c3cbd3;font-size:15px}
+@media(max-width:860px){.ext{grid-template-columns:1fr}}
+footer{background:var(--night2);color:#93a0ab;font-size:13.5px}
+footer .in{max-width:1300px;margin:0 auto;padding:40px clamp(16px,4vw,44px);display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between}
+footer b{color:#fff}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .9s,transform 1s cubic-bezier(.16,1,.3,1)}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="demo"><b>Demo di restyling</b> non ufficiale per il Gruppo Di Viesto, realizzata da <a href="https://carlhost.com" target="_blank" rel="noopener">CarlHost</a>. Storia e sedi dal sito attuale.</div>
+<header class="top"><a class="logo" href="#top">Di Viesto</a>
+  <nav class="nav" aria-label="Principale"><a href="#sedi">Sedi</a><a href="#marchi">Marchi</a><a href="#servizi">Servizi</a><a class="wa" href="#sedi">WhatsApp</a></nav>
+</header>
+
+<main id="top">
+<section class="trip" aria-label="Il viaggio della famiglia Di Viesto">
+  <div class="stick">
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <div class="hud" aria-hidden="true"><b id="yr">1963</b><span id="place">San Vito dei Normanni</span></div>
+    <div class="chap" data-a="0" data-b=".2">
+      <div class="yr">1963</div>
+      <h1 class="y">Un treno, una valigia, un sogno.</h1>
+      <p>Da San Vito dei Normanni, in provincia di Brindisi, Franco e Lino Di Viesto partono per la capitale italiana dell'automobile: Torino.</p>
+      <div class="cta"><a class="btn r" href="#sedi">Scrivici su WhatsApp</a><a class="btn w" href="#sedi">Le nostre sedi</a></div>
+    </div>
+    <div class="chap" data-a=".22" data-b=".45"><div class="yr">1969 · 1972</div><h2 class="y">La prima officina, in Via Di Nanni.</h2><p>Uno spazio modesto, tanta passione. Nel 1972 diventa officina autorizzata NSU, il marchio che si unirà al mondo Volkswagen.</p></div>
+    <div class="chap" data-a=".47" data-b=".7"><div class="yr">1977 · 1990</div><h2 class="y">Volkswagen, Audi, poi Via Reiss Romoli.</h2><p>La sede di Via Malta, le prime vetrine nel 1984 e, nel 1990, la prima grande concessionaria Di Viesto.</p></div>
+    <div class="chap" data-a=".72" data-b="1.01"><div class="yr">Oggi</div><h2 class="y">Cinque concessionarie, due centri usato.</h2><p>Volkswagen, Audi con Auto Zentrum Torino, CUPRA, SEAT, Škoda e Ducati, con il magazzino ricambi Volkswagen più grande di Torino e provincia.</p><div class="cta"><a class="btn r" href="#sedi">Trova la tua sede</a></div></div>
+    <div class="hint" aria-hidden="true">Scorri per viaggiare</div>
+  </div>
+</section>
+
+<section class="sec" id="sedi">
+  <h2 class="y rv">Ogni sede ha il suo WhatsApp.</h2>
+  <p class="sub rv">Scrivi direttamente alla sede che ti serve: i numeri sono quelli pubblicati da ogni concessionaria del gruppo.</p>
+  <div class="sedi" id="sl"></div>
+</section>
+
+<section class="sec" id="marchi" style="padding-top:0">
+  <h2 class="y rv">I marchi del gruppo.</h2>
+  <div class="marchi rv"><span>Volkswagen</span><span>Audi</span><span>CUPRA</span><span>SEAT</span><span>Škoda</span><span>Veicoli Commerciali Volkswagen</span><span>Ducati</span></div>
+</section>
+
+<section class="sec" id="servizi" style="padding-top:0">
+  <h2 class="y rv">Il cerchio che si chiude.</h2>
+  <p class="sub rv">Nel 1979 i Di Viesto diventano commissionari della Simoni S.p.A.; nel 2001 la acquisiscono, e nasce Di Viesto Più. Nel 2025 entra in famiglia anche Volkswagen Pastorino.</p>
+  <div class="ext">
+    <div class="ex rv"><h3>Auto Zentrum Torino</h3><p>Dal 2005 a Grugliasco, una delle sedi Audi più prestigiose del Nord Italia.</p></div>
+    <div class="ex rv"><h3>Usato multimarca</h3><p>Idea Di Viesto a Ciriè e il Centro Usato di Via Paolo Veronese, vicino alla sede storica.</p></div>
+    <div class="ex rv"><h3>Noleggio e service</h3><p>Noleggio per privati e aziende, convenzione Audi-Confindustria, tagliando e carrozzeria prenotabili online.</p></div>
+  </div>
+</section>
+</main>
+<footer><div class="in"><div><b>Di Viesto S.p.A.</b><br>Via Guglielmo Reiss Romoli 130, Torino</div><div><b>Questa è una demo</b><br>Restyling dimostrativo non ufficiale, realizzato da CarlHost. Non indicizzato.</div></div></footer>
+
+<script>
+const S=[["Di Viesto Spa","Via Guglielmo Reiss Romoli 130, Torino",["Volkswagen","Audi","CUPRA","SEAT","Škoda","Veicoli Commerciali"],"011 2253311","393357803631"],
+ ["Di Viesto Più","Via Giordano Bruno 70, Torino",["Volkswagen","Audi","Service CUPRA e SEAT"],"011 3153411","393440832717"],
+ ["Di Viesto Si","Corso Allamano 48, Grugliasco",["Volkswagen","Veicoli Commerciali"],"011 3240444","393284068975"],
+ ["Auto Zentrum Torino","Corso Allamano 70, Grugliasco",["Audi"],"011 4066511","393401985278"],
+ ["Ducati Torino","Corso Allamano 66, Grugliasco",["Ducati"],"011 4066560",null],
+ ["Centro Usato Di Viesto","Via Paolo Veronese 204, Torino",["Usato multimarca"],"011 0746680",null],
+ ["Idea Di Viesto","Via Torino 121, Ciriè",["Usato multimarca","Assistenza"],"011 9222096",null],
+ ["Centro Ricambi","Corso Allamano 66, Grugliasco",["Ricambi Volkswagen"],"011 4066580",null]];
+document.getElementById("sl").innerHTML=S.map(s=>`<article class="sd rv"><h3>${s[0]}</h3><span class="ad">${s[1]}</span><div class="tags">${s[2].map(t=>`<i>${t}</i>`).join("")}</div><div class="row"><a href="tel:+39${s[3].replace(/\s/g,"")}">${s[3]}</a>${s[4]?`<a class="w" target="_blank" rel="noopener" href="https://wa.me/${s[4]}?text=${encodeURIComponent("Salve, vorrei informazioni da "+s[0]+".")}">WhatsApp</a>`:""}</div></article>`).join("");
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}}),{threshold:.12});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+const trip=document.querySelector(".trip"),chaps=[...document.querySelectorAll(".chap")],yr=document.getElementById("yr"),place=document.getElementById("place");
+const MARK=[[0,1963,"San Vito dei Normanni"],[.22,1969,"Torino, Via Di Nanni"],[.47,1977,"Torino, Via Malta"],[.6,1990,"Via Reiss Romoli"],[.78,2026,"Torino e provincia"]];
+window.__p=0;
+function onScroll(){const h=trip.offsetHeight-innerHeight;const p=Math.min(1,Math.max(0,(scrollY-trip.offsetTop)/h));window.__p=p;
+ chaps.forEach(c=>c.classList.toggle("on",p>=+c.dataset.a&&p<+c.dataset.b));let m=MARK[0];MARK.forEach(k=>{if(p>=k[0])m=k;});yr.textContent=m[1]===2026?"Oggi":m[1];place.textContent=m[2];}
+addEventListener("scroll",onScroll,{passive:true});onScroll();
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from "three";
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const canvas=document.getElementById("gl");
+let r;try{r=new THREE.WebGLRenderer({canvas,antialias:true});}catch(e){}
+if(r){
+const mobile=innerWidth<820;r.setPixelRatio(Math.min(devicePixelRatio,mobile?1.4:1.7));
+const scene=new THREE.Scene();const cam=new THREE.PerspectiveCamera(55,1,.1,600);
+const L=900; // track length
+// sky: dawn (south) to dusk-night city (north end); colour driven by progress
+const skyU={uP:{value:0}};
+const sky=new THREE.Mesh(new THREE.SphereGeometry(500,32,16),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,uniforms:skyU,
+ vertexShader:`varying vec3 vP;void main(){vP=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+ fragmentShader:`uniform float uP;varying vec3 vP;void main(){float h=normalize(vP).y;
+  vec3 horA=vec3(.98,.78,.55),topA=vec3(.45,.62,.8);vec3 horB=vec3(.93,.55,.36),topB=vec3(.09,.13,.2);
+  vec3 hor=mix(horA,horB,smoothstep(.3,.95,uP)),top=mix(topA,topB,smoothstep(.3,.95,uP));
+  gl_FragColor=vec4(mix(hor,top,smoothstep(-.05,.45,h)),1.);}`}));scene.add(sky);
+// ground: from olive groves (south) to plain
+const gU={uP:{value:0}};
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(400,L+200,1,1),new THREE.ShaderMaterial({uniforms:gU,
+ vertexShader:`varying vec3 vW;void main(){vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,
+ fragmentShader:`uniform float uP;varying vec3 vW;float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+ void main(){float n=h(floor(vW.xz*.6));vec3 a=vec3(.55,.5,.33),b=vec3(.24,.27,.22);vec3 c=mix(a,b,smoothstep(.0,1.,-vW.z/900.))+(n-.5)*.05;
+  float d=length(vW.xz-cameraPosition.xz);vec3 fogc=mix(vec3(.96,.8,.6),vec3(.62,.42,.33),uP);c=mix(c,fogc,smoothstep(20.,160.,d));gl_FragColor=vec4(c,1.);}`}));
+ground.rotation.x=-Math.PI/2;ground.position.z=-L/2;scene.add(ground);
+// ballast + rails + sleepers
+const ballast=new THREE.Mesh(new THREE.BoxGeometry(3.4,.25,L+40),new THREE.MeshLambertMaterial({color:0x6b6358}));ballast.position.set(0,.12,-L/2);scene.add(ballast);
+const railM=new THREE.MeshStandardMaterial({color:0xb9c0c6,metalness:.9,roughness:.3});
+[-.72,.72].forEach(x=>{const rl=new THREE.Mesh(new THREE.BoxGeometry(.08,.14,L+40),railM);rl.position.set(x,.38,-L/2);scene.add(rl);});
+const NS=Math.floor(L/.62);const sl=new THREE.InstancedMesh(new THREE.BoxGeometry(2.4,.12,.24),new THREE.MeshLambertMaterial({color:0x4a3a2c}),NS);
+const m4=new THREE.Matrix4();for(let i=0;i<NS;i++){m4.makeTranslation(0,.3,-i*.62);sl.setMatrixAt(i,m4);}scene.add(sl);
+// telegraph poles
+const NP=Math.floor(L/22);const pole=new THREE.InstancedMesh(new THREE.CylinderGeometry(.08,.1,6,6),new THREE.MeshLambertMaterial({color:0x3b2f27}),NP);
+const arm=new THREE.InstancedMesh(new THREE.BoxGeometry(1.4,.08,.08),new THREE.MeshLambertMaterial({color:0x3b2f27}),NP);
+for(let i=0;i<NP;i++){m4.makeTranslation(3.6,3,-i*22);pole.setMatrixAt(i,m4);m4.makeTranslation(3.6,5.6,-i*22);arm.setMatrixAt(i,m4);}scene.add(pole,arm);
+// olive trees early on, poplars later
+const NT=mobile?260:520;const tr=new THREE.InstancedMesh(new THREE.SphereGeometry(1,7,5),new THREE.MeshLambertMaterial({color:0x5d6b44}),NT);
+const col=new THREE.Color();for(let i=0;i<NT;i++){const z=-Math.random()*L,side=Math.random()<.5?-1:1,x=side*(7+Math.random()*60);const south=z>-L*.4;
+ const s=south?1+Math.random()*.8:.8+Math.random()*.5;m4.compose(new THREE.Vector3(x,south?1.1*s:2.4*s,z),new THREE.Quaternion(),new THREE.Vector3(s*1.3,south?s*.9:s*2.6,s*1.3));tr.setMatrixAt(i,m4);col.set(south?0x6f7a4a:0x3d4a36);tr.setColorAt(i,col);}scene.add(tr);
+// Turin skyline at the end: alps + Mole Antonelliana silhouette
+const end=-L+10;const silM=new THREE.MeshBasicMaterial({color:0x2a2630,fog:false});
+const alps=new THREE.Shape();alps.moveTo(-260,0);[[-200,70],[-150,40],[-90,95],[-30,55],[30,110],[80,60],[140,90],[200,50],[260,70],[260,0]].forEach(([x,y])=>alps.lineTo(x,y));
+const alpM=new THREE.Mesh(new THREE.ShapeGeometry(alps),new THREE.MeshBasicMaterial({color:0x8e8aa0,transparent:true,opacity:.75}));alpM.position.set(0,0,end-260);scene.add(alpM);
+const city=new THREE.Group();for(let i=0;i<70;i++){const w=3+Math.random()*7,h=3+Math.random()*12;const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,4),silM);b.position.set(-90+i*2.7+Math.random()*2,h/2,end-60-Math.random()*20);city.add(b);}
+const mole=new THREE.Group();const base=new THREE.Mesh(new THREE.BoxGeometry(10,12,10),silM);base.position.y=6;mole.add(base);
+const dome=new THREE.Mesh(new THREE.ConeGeometry(7.5,22,4),silM);dome.position.y=23;dome.rotation.y=Math.PI/4;mole.add(dome);
+const tem=new THREE.Mesh(new THREE.CylinderGeometry(1.6,2.2,8,8),silM);tem.position.y=38;mole.add(tem);
+const spire=new THREE.Mesh(new THREE.ConeGeometry(.9,40,8),silM);spire.position.y=62;mole.add(spire);
+const star=new THREE.Mesh(new THREE.SphereGeometry(.9,12,8),new THREE.MeshBasicMaterial({color:0xffd9a0}));star.position.y=83;mole.add(star);
+mole.position.set(14,0,end-70);city.add(mole);scene.add(city);
+// city lights
+const NL=500;const lp=new Float32Array(NL*3);for(let i=0;i<NL;i++){lp[i*3]=-90+Math.random()*190;lp[i*3+1]=Math.random()*12;lp[i*3+2]=end-55-Math.random()*25;}
+const lg=new THREE.BufferGeometry();lg.setAttribute("position",new THREE.BufferAttribute(lp,3));
+const lmat=new THREE.PointsMaterial({color:0xffcf8a,size:.5,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false});scene.add(new THREE.Points(lg,lmat));
+scene.add(new THREE.HemisphereLight(0xfff1dd,0x4a4436,1.2));const sun=new THREE.DirectionalLight(0xffd7a8,1.4);sun.position.set(-30,20,10);scene.add(sun);
+scene.fog=new THREE.Fog(0xf2c99f,30,260);
+function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<820?65:55;cam.updateProjectionMatrix();}
+addEventListener("resize",resize);resize();
+let mx=0,my=0;addEventListener("pointermove",e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;},{passive:true});
+let sm=0;const clock=new THREE.Clock();const fogA=new THREE.Color(0xf2c99f),fogB=new THREE.Color(0x9a6a58);
+function frame(){const t=clock.getElapsedTime();sm+=(window.__p-sm)*(reduce?1:.06);
+ const z=-sm*(L-120)-6;const sway=reduce?0:Math.sin(t*9)*.015;
+ cam.position.set(-.35+mx*.6+sway,2.1+my*-.3+Math.abs(Math.sin(t*4.5))*.02,z);cam.lookAt(.2+mx*1.5,1.6,z-30);
+ skyU.uP.value=sm;gU.uP.value=sm;scene.fog.color.copy(fogA).lerp(fogB,sm);scene.fog.far=260+sm*200;lmat.opacity=Math.max(0,(sm-.6)*2.4);
+ r.render(scene,cam);requestAnimationFrame(frame);}
+frame();
+}
+</script>
+</body>
+</html>
